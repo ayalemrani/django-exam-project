@@ -1,0 +1,13 @@
+<h1>Exam Result</h1>
+
+<h2>Course: {{ course.title }}</h2>
+
+{% if submission %}
+    <h3>Score: {{ submission.score }}%</h3>
+
+    {% if submission.score >= 50 %}
+        <h2>🎉 Congratulations!</h2>
+    {% else %}
+        <h2>Try Again</h2>
+    {% endif %}
+{% endif %}
