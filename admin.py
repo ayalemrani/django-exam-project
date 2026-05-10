@@ -1,28 +1,36 @@
-from django.contrib import admin
-from .models import Course, Question, Choice, Submission
+from django.db import models
+from django.contrib.auth.models import User
 
 
-class ChoiceInline(admin.TabularInline):
-    model = Choice
-    extra = 2
+class Course(models.Model):
+    title = models.CharField(max_length=200)
 
 
-class QuestionInline(admin.TabularInline):
-    model = Question
-    extra = 1
+class Lesson(models.Model):
+    title = models.CharField(max_length=200)
+    course = models.ForeignKey(Course, on_delete=models.CASCADE)
 
 
-class QuestionAdmin(admin.ModelAdmin):
-    inlines = [ChoiceInline]
-    list_display = ["text"]
+class Instructor(models.Model):
+    name = models.CharField(max_length=100)
 
 
-class CourseAdmin(admin.ModelAdmin):
-    inlines = [QuestionInline]
-    list_display = ["title"]
+class Learner(models.Model):
+    user = models.OneToOneField(User, on_delete=models.CASCADE)
 
 
-admin.site.register(Course, CourseAdmin)
-admin.site.register(Question, QuestionAdmin)
-admin.site.register(Choice)
-admin.site.register(Submission)
+class Question(models.Model):
+    course = models.ForeignKey(Course, on_delete=models.CASCADE)
+    text = models.TextField()
+
+
+class Choice(models.Model):
+    question = models.ForeignKey(Question, on_delete=models.CASCADE)
+    text = models.CharField(max_length=255)
+    is_correct = models.BooleanField(default=False)
+
+
+class Submission(models.Model):
+    user = models.ForeignKey(User, on_delete=models.CASCADE)
+    course = models.ForeignKey(Course, on_delete=models.CASCADE)
+    score = models.FloatField(default=0)
